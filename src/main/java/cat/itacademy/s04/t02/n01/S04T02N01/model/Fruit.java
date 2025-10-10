@@ -10,7 +10,7 @@ import lombok.Data;
 public class Fruit {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
     @NotBlank(message = "El nombre es obligatorio")
     private String name;

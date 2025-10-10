@@ -1,6 +1,6 @@
 package cat.itacademy.s04.t02.n01.S04T02N01.services;
 
-import cat.itacademy.s04.t02.n01.S04T02N01.exception.FruitListEmpyException;
+import cat.itacademy.s04.t02.n01.S04T02N01.exception.FruitDuplicateException;
 import cat.itacademy.s04.t02.n01.S04T02N01.exception.FruitNotFoundException;
 import cat.itacademy.s04.t02.n01.S04T02N01.model.Fruit;
 import cat.itacademy.s04.t02.n01.S04T02N01.repository.FruitRepository;
@@ -18,9 +18,6 @@ public class FruitService {
     }
 
     public List<Fruit> findAll() {
-        if(fruitRepository.findAll().isEmpty()) {
-            throw new FruitListEmpyException();
-        }
         return fruitRepository.findAll();
     }
 
@@ -30,15 +27,23 @@ public class FruitService {
 
     @Transactional
     public Fruit save(Fruit fruit) {
+        if(fruitRepository.findByName(fruit.getName()).isPresent()) {
+            throw new FruitDuplicateException(fruit.getName());
+        }
         return fruitRepository.save(fruit);
     }
 
     @Transactional
     public Fruit update(Integer id, Fruit fruit) {
-        Fruit existing = findById(id);
-        existing.setName(fruit.getName());
-        existing.setQuantityKilos(fruit.getQuantityKilos());
-        return fruitRepository.save(existing);
+        Fruit fruitDB = findById(id);
+        fruitRepository.findByName(fruit.getName()).ifPresent(existingFruit -> {
+            if(!existingFruit.getId().equals(fruitDB.getId())){
+                throw new FruitDuplicateException(fruit.getName());
+            }
+        });
+        fruitDB.setName(fruit.getName());
+        fruitDB.setQuantityKilos(fruit.getQuantityKilos());
+        return fruitRepository.save(fruitDB);
     }
 
     @Transactional

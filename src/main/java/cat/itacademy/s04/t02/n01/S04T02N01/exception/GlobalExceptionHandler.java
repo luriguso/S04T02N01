@@ -17,9 +17,9 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler(FruitListEmpyException.class)
-    public ResponseEntity<String> handleFruitListEmpy(FruitListEmpyException ex) {
-        return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+    @ExceptionHandler(FruitDuplicateException.class)
+    public ResponseEntity<?> handleFruitDuplicateException(FruitDuplicateException ex) {
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.CONFLICT);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

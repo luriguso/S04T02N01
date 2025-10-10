@@ -3,10 +3,10 @@ package cat.itacademy.s04.t02.n01.S04T02N01.controllers;
 import cat.itacademy.s04.t02.n01.S04T02N01.model.Fruit;
 import cat.itacademy.s04.t02.n01.S04T02N01.services.FruitService;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -21,7 +21,8 @@ public class FruitController {
     @PostMapping("add")
     public ResponseEntity<Fruit> createFruit(@Valid @RequestBody Fruit fruit) {
         Fruit savedFruit = fruitService.save(fruit);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedFruit);
+        URI location = URI.create("/fruit/getOne/" + savedFruit.getId());
+        return ResponseEntity.created(location).body(savedFruit);
     }
 
     @PutMapping("update/{id}")
